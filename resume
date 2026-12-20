@@ -1,0 +1,131 @@
+% Resume in LaTeX
+% Adapted from Jake Gutierrez's resume, based on https://github.com/sb2nov/resume
+% License: MIT
+% Overleaf: select XeLaTeX to match the supplied PDF. No extra files required.
+\documentclass[letterpaper,11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  % Preserve whole words across PDF readers that infer spaces from kerning.
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+    SmallCapsFont=lmromancaps10-regular,
+    Kerning=Off, Ligatures=TeX, RawFeature={-liga}]
+\fi
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aman Meenia - Software Engineer},pdfauthor={Aman Meenia}}
+\pagestyle{empty}
+\setlength{\oddsidemargin}{-0.55in}
+\setlength{\evensidemargin}{-0.55in}
+\setlength{\textwidth}{7.6in}
+\setlength{\topmargin}{-0.69in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{10.40in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\urlstyle{same}
+\hyphenpenalty=10000
+\titleformat{\section}{\large\bfseries\raggedright}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\newcommand{\resumeSubheading}[4]{%
+  {\normalsize\textbf{#1}}\hfill\textbf{#2}\par
+  \textit{#3}\hfill\textit{#4}\par}
+\newcommand{\resumeJob}[4]{%
+  {\normalsize\textbf{#1}}\hfill\textit{#4}\par
+  \textit{#3}\hfill\textbf{#2}\par}
+\newcommand{\resumeProjectHeading}[3]{%
+  {\normalsize\textbf{#1}} \enspace\textbar\enspace \textit{#2}\hfill #3\par}
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.55em,label=\textbullet,topsep=0.65pt,partopsep=0pt,parsep=0pt,itemsep=1.1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\contactsep}{\enspace\textbar\enspace}
+\newcommand{\resumeLink}[2]{\href{#1}{\underline{#2}}}
+
+\linespread{0.98}
+\begin{document}
+\small
+%----------HEADING----------
+{\centering
+  {\Huge\scshape Aman Meenia\par}
+  \vspace{3pt}
+  \textbf{Contact:} +91 7006718112 \contactsep
+  \resumeLink{mailto:amanmeenia09876@gmail.com}{amanmeenia09876@gmail.com}\par
+  \vspace{2pt}
+  \resumeLink{https://www.linkedin.com/in/aman-meenia-b32a00206/}{linkedin.com/in/aman-meenia-b32a00206} \enspace
+  \resumeLink{https://github.com/meenia-aman}{github.com/meenia-aman} \enspace
+  \resumeLink{https://amanmeenia.com/}{amanmeenia.com}\par
+}
+
+\section{Summary}
+Software Engineer with 2+ years of experience building full-stack applications using React, Next.js, TypeScript, Node.js, and Python. Built REST APIs with Express.js and FastAPI, implemented authentication and payment processing, and deployed web applications on AWS EC2 with Docker and Nginx.
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeJob{VJV IT Solutions}{Jan 2025 -- Present}{Software Engineer}{Mumbai, India (Remote)}
+\resumeItemListStart
+  \resumeItem{Contributed to the development of a  \textbf{scalable, multi-tenant SaaS platform} for schools, parents, and students,
+  working with tenant-scoped APIs and relational data models.}
+  \resumeItem{Implemented \textbf{JWT authentication and role-based access control (RBAC)} for 4 dashboard roles: administrators, teachers, parents, and students. Secured sessions with refresh-token rotation.}
+  \resumeItem{Built event registration and checkout in React and TypeScript. Used \textbf{idempotent payments} to prevent duplicate charges and rechecked seat availability when webhooks arrived after the 10-minute hold.}
+  \resumeItem{Prevented duplicate student profiles by reconciling \textbf{24-hour enrollment drafts} with server records. Preserved learning progress when parents transferred a preview profile to a student account.}
+  \resumeItem{Built a patient admissions system with \textbf{React, Node.js, and MongoDB} for conditional forms, document uploads, and admission tracking. Deployed it on AWS EC2 using Docker and Nginx.}
+\resumeItemListEnd
+\vspace{2pt}
+\resumeJob{Sportzzbook}{Oct 2024 -- Jan 2025}{Software Engineer Intern}{Delhi, India (Remote)}
+\resumeItemListStart
+  \resumeItem{Replaced per-chat connections with \textbf{a single shared WebSocket} for messages, unread counts, and notifications in React Native. Switching chats no longer opened a new connection.}
+  \resumeItem{Optimized the feed by rendering 4 of 20 posts initially and deferring the remaining \textbf{80\%.} Cached images and fetched comments only when users expanded a post.}
+  \resumeItem{Created a Next.js website for athletes, coaches, and sports academies using TypeScript and Tailwind CSS.}
+\resumeItemListEnd
+\vspace{2pt}
+\resumeJob{AviSoft}{Mar 2024 -- Jun 2024}{Full Stack Developer Intern}{Jammu, India}
+\resumeItemListStart
+  \resumeItem{Migrated an \textbf{event ticketing website} from AngularJS to Next.js and built responsive UI components with DaisyUI.}
+  \resumeItem{Enabled server-side rendering (SSR). Lighthouse scores reached \textbf{98/100 for performance} and \textbf{100/100 for SEO.}}
+\resumeItemListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeProjectHeading{Webhook Delivery Platform}{Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic}{\resumeLink{https://github.com/meenia-aman/webhook-platform}{Code}}In development \contactsep 
+\resumeItemListStart
+ \resumeItem{Built a full-stack application using \textbf{FastAPI, Python, and PostgreSQL}, implementing \textbf{JWT authentication, refresh token rotation, session revocation}, and database constraints for data integrity.}
+
+\resumeItem{Engineered a reliable \textbf{webhook delivery pipeline} with \textbf{at-least-once delivery}, persistent event storage, automatic retries using \textbf{exponential backoff}, and event replay with delivery history.}
+\resumeItemListEnd
+\vspace{2pt}
+\resumeProjectHeading{LogicLab}{Next.js, TypeScript, NextAuth.js, Judge0, Redis, MongoDB, Docker, AWS EC2, Nginx}{\resumeLink{https://youtu.be/jajtNAR9hoY}{Demo} \contactsep \resumeLink{https://github.com/meenia-aman/logiclab}{Code}}
+\resumeItemListStart
+  \resumeItem{Created a coding platform with a browser-based editor, DSA problems, and submission history.}
+  \resumeItem{Integrated \textbf{Judge0} to run code asynchronously against up to \textbf{10 test cases.} Polled submission status to display results, compilation errors, and timeouts.}
+  \resumeItem{Stored pending submissions in \textbf{Redis} and saved completed results in MongoDB. Containerized the application with Docker and deployed it on AWS EC2 behind Nginx.}
+\resumeItemListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+{\fontsize{9.5pt}{12pt}\selectfont
+\textbf{Languages:} TypeScript, JavaScript, Python, Java, C++, SQL\par
+\textbf{Frontend:} React, Next.js, React Native, Redux, Tailwind CSS, HTML, CSS\par
+\textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, WebSockets, JWT, SQLAlchemy\par
+\textbf{Databases \& Infrastructure:} PostgreSQL, MongoDB, Redis, Database Indexing, Docker, AWS (EC2, S3), Nginx, Git\par
+\textbf{Core Concepts:} Data Structures \& Algorithms, System Design (HLD, LLD), Caching, Concurrency, Distributed Systems\par
+}
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubheading{Government College of Engineering and Technology Jammu}{Sep 2020 -- Jul 2024}
+{Bachelor of Technology in Computer Science \contactsep CGPA 8.5/10}{Jammu, India}
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+\textbf{Google Kick Start} \contactsep Ranked \textbf{696th} worldwide in Round F.\par
+\textbf{\resumeLink{https://leetcode.com/u/AmanMeenia0001/}{LeetCode}} \contactsep Solved \textbf{2,100+} problems and earned a contest rating of \textbf{2,063}.\par
+\end{document}
